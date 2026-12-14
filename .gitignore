@@ -1,0 +1,5 @@
+data/raw/
+.env
+__pycache__/
+.venv/
+CONTEXTO_SESION.md
