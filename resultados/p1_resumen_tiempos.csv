@@ -1,0 +1,6 @@
+prioridad,incidentes,resueltos,mttr_mediana_h,mttr_p90_h,mttr_promedio_h,pct_sla,pct_reasignados,pct_reabiertos,pct_resueltos_sin_reasignar
+1 - Critical,270,270,80.25,616.45,266.08,1.9,58.5,0.0,41.5
+2 - High,408,408,38.23,381.57,152.46,0.5,62.5,1.2,37.5
+3 - Moderate,23466,22010,21.55,374.61,174.35,64.5,45.4,1.1,51.6
+4 - Low,774,674,5.02,502.30,283.19,84.1,37.9,0.3,56.5
+Total,24918,23362,22.10,381.55,178.17,63.4,45.6,1.1,51.4

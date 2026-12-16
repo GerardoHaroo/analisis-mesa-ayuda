@@ -1,0 +1,9 @@
+orden,estado,tipo,tramos,incidentes,horas_total,pct_tiempo,mediana_h,p90_h
+1,New,Entrada,27293,16397,1086231.2,26.4,1.63,74.56
+2,Active,Trabajo,24066,15013,1414752.6,34.4,2.83,119.46
+3,Awaiting User Info,Espera,7234,5471,1230466.1,30.0,55.07,334.18
+4,Awaiting Vendor,Espera,373,259,270924.0,6.6,594.78,2016.50
+5,Awaiting Problem,Espera,287,247,92949.3,2.3,71.98,1148.21
+6,Awaiting Evidence,Espera,27,21,12295.6,0.3,193.73,1007.16
+7,Resolved,Resuelto,25305,24905,3726172.3,,120.55,193.90
+8,Closed,Cerrado,24930,24918,3548.1,,0.00,0.00
