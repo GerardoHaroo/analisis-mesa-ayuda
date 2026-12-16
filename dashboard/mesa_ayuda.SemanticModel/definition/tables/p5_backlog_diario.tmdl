@@ -1,0 +1,69 @@
+table p5_backlog_diario
+	lineageTag: 8d0b9988-14aa-5e67-bec5-f81db740faee
+
+	column fecha
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 23e937a0-da8f-50b9-a8ce-a258fbb6b043
+		summarizeBy: none
+		sourceColumn: fecha
+
+	column dia_semana
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5f8777c8-b1df-59fa-a151-c6f6763735cc
+		summarizeBy: none
+		sourceColumn: dia_semana
+
+	column dia
+		dataType: string
+		lineageTag: 473710b8-b12b-5625-b8bf-b49c279a9789
+		summarizeBy: none
+		sourceColumn: dia
+		sortByColumn: dia_semana
+
+	column abiertos
+		dataType: int64
+		formatString: #,0
+		lineageTag: a69514c7-8e84-53bd-a651-85efad4dd923
+		summarizeBy: sum
+		sourceColumn: abiertos
+
+	column resueltos
+		dataType: int64
+		formatString: #,0
+		lineageTag: 7a4c4797-b53c-5a3b-8fac-84d5a0d2ad09
+		summarizeBy: sum
+		sourceColumn: resueltos
+
+	column neto
+		dataType: int64
+		formatString: #,0
+		lineageTag: 732417f0-5c33-559b-924d-21c240db07c9
+		summarizeBy: sum
+		sourceColumn: neto
+
+	column backlog_fin_dia
+		dataType: int64
+		formatString: #,0
+		lineageTag: fb65edc1-4526-569f-8da8-f976485cdbc3
+		summarizeBy: sum
+		sourceColumn: backlog_fin_dia
+
+	column backlog_critico_alto
+		dataType: int64
+		formatString: #,0
+		lineageTag: 7787c222-ad6a-5c9b-b8a8-a8d7c5b19891
+		summarizeBy: sum
+		sourceColumn: backlog_critico_alto
+
+	partition p5_backlog_diario = m
+		mode: import
+		source =
+				let
+				    Origen = CargarCsv("p5_backlog_diario.csv", {{"fecha", type date}, {"dia_semana", Int64.Type}, {"dia", type text}, {"abiertos", Int64.Type}, {"resueltos", Int64.Type}, {"neto", Int64.Type}, {"backlog_fin_dia", Int64.Type}, {"backlog_critico_alto", Int64.Type}}, {})
+				in
+				    Origen
+
+	annotation PBI_ResultType = Table

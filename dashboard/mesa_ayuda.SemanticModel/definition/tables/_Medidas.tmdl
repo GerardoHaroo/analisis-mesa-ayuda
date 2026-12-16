@@ -1,0 +1,165 @@
+table _Medidas
+	lineageTag: 2e133814-0727-50eb-b203-aaf8a50be226
+
+	measure Incidentes = CALCULATE(SUM(p1_resumen_tiempos[incidentes]), p1_resumen_tiempos[prioridad] = "Total")
+		formatString: #,0
+		displayFolder: 1 Resumen
+		lineageTag: c331d572-7a3f-523b-ba2d-ebbdc7729fd4
+
+	measure 'MTTR mediana total (h)' = CALCULATE(MAX(p1_resumen_tiempos[mttr_mediana_h]), p1_resumen_tiempos[prioridad] = "Total")
+		formatString: #,0.0
+		displayFolder: 1 Resumen
+		lineageTag: 0ea9af28-4fb3-566b-8293-9a889885a52c
+
+	measure 'MTTR p90 total (h)' = CALCULATE(MAX(p1_resumen_tiempos[mttr_p90_h]), p1_resumen_tiempos[prioridad] = "Total")
+		formatString: #,0
+		displayFolder: 1 Resumen
+		lineageTag: d0433dc7-9aa6-50bd-be64-00998743193a
+
+	measure '% SLA total' = CALCULATE(MAX(p1_resumen_tiempos[pct_sla]), p1_resumen_tiempos[prioridad] = "Total")
+		formatString: 0.0%
+		displayFolder: 1 Resumen
+		lineageTag: 0e0c3bcb-045d-59da-9cf1-1013253e8330
+
+	measure '% reasignados' = CALCULATE(MAX(p1_resumen_tiempos[pct_reasignados]), p1_resumen_tiempos[prioridad] = "Total")
+		formatString: 0.0%
+		displayFolder: 1 Resumen
+		lineageTag: 32042fb1-0098-5154-9d5b-1846bbcfe90d
+
+	measure 'MTTR mediana (h)' = CALCULATE(MAX(p1_resumen_tiempos[mttr_mediana_h]), KEEPFILTERS(p1_resumen_tiempos[prioridad] <> "Total"))
+		formatString: #,0.0
+		displayFolder: 1 Resumen
+		lineageTag: b9bd7209-9614-596f-9436-0501015b3124
+
+	measure '% SLA' = CALCULATE(MAX(p1_resumen_tiempos[pct_sla]), KEEPFILTERS(p1_resumen_tiempos[prioridad] <> "Total"))
+		formatString: 0.0%
+		displayFolder: 1 Resumen
+		lineageTag: 32873cbc-e496-5253-b7fe-c854f984fcde
+
+	measure '% del tiempo de atención' = SUM(p1_tiempo_por_estado[pct_tiempo])
+		formatString: 0.0%
+		displayFolder: 1 Resumen
+		lineageTag: c1662f57-832e-5be5-8f76-092265b7065d
+
+	measure 'Grupos con tiempo' = COUNTROWS(p2_grupos)
+		formatString: #,0
+		displayFolder: 2 Grupos
+		lineageTag: 4eb85e7f-9cb0-510b-b1c6-ccf54aca555d
+
+	measure 'Horas de trabajo' = SUM(p2_grupos[horas_trabajo])
+		formatString: #,0
+		displayFolder: 2 Grupos
+		lineageTag: 7711ae6b-da90-53b3-afc2-d47274c18c4b
+
+	measure 'Horas de espera' = SUM(p2_grupos[horas_espera])
+		formatString: #,0
+		displayFolder: 2 Grupos
+		lineageTag: 35d12baa-ce8d-5201-b3e5-c66ccc514775
+
+	measure '% del tiempo acumulado' = MAX(p2_grupos[pct_tiempo_acum])
+		formatString: 0.0%
+		displayFolder: 2 Grupos
+		lineageTag: d96fd0a8-2764-55b5-954c-91197454cd74
+
+	measure '% tiempo en el 20 % de grupos' = VAR n = ROUND(0.2 * COUNTROWS(ALL(p2_grupos)), 0) RETURN CALCULATE(MAX(p2_grupos[pct_tiempo_acum]), p2_grupos[ranking] <= n)
+		formatString: 0.0%
+		displayFolder: 2 Grupos
+		lineageTag: ad5d5886-f2fe-5437-9acd-89e5b31474e9
+
+	measure '% tiempo del grupo con más horas' = CALCULATE(MAX(p2_grupos[pct_tiempo]), p2_grupos[ranking] = 1)
+		formatString: 0.0%
+		displayFolder: 2 Grupos
+		lineageTag: e5b9910b-620b-56fe-8083-07ed6c3f64bf
+
+	measure '% del tiempo en espera' = DIVIDE(SUM(p2_grupos[horas_espera]), SUM(p2_grupos[horas_total]))
+		formatString: 0.0%
+		displayFolder: 2 Grupos
+		lineageTag: cd5b9f81-c4c7-51f4-ab86-98a03c926a45
+
+	measure '% horas en incidentes reasignados' = 1 - CALCULATE(SUM(p3_reasignaciones[pct_horas_resolucion]), p3_reasignaciones[orden] = 0)
+		formatString: 0.0%
+		displayFolder: 3 Reasignaciones
+		lineageTag: bd5a851f-0073-5e61-aea9-967bdd063534
+
+	measure 'MTTR mediana por reasignaciones (h)' = SUM(p3_reasignaciones[mttr_mediana_h])
+		formatString: #,0.0
+		displayFolder: 3 Reasignaciones
+		lineageTag: 1f43cff8-8833-5c2d-8b7d-7543a5b3ccbe
+
+	measure '% SLA por reasignaciones' = SUM(p3_reasignaciones[pct_sla])
+		formatString: 0.0%
+		displayFolder: 3 Reasignaciones
+		lineageTag: b6dfbb4b-3fd3-5fee-a190-f6aa120b3592
+
+	measure 'Incidentes reabiertos' = CALCULATE(SUM(p3_reaperturas[incidentes]), p3_reaperturas[reabierto] = TRUE())
+		formatString: #,0
+		displayFolder: 3 Reasignaciones
+		lineageTag: b3de9c24-b295-55b9-bdb8-34592ec82954
+
+	measure 'Veces más lento si se reabre' = DIVIDE(CALCULATE(MAX(p3_reaperturas[mttr_mediana_h]), p3_reaperturas[reabierto] = TRUE()), CALCULATE(MAX(p3_reaperturas[mttr_mediana_h]), p3_reaperturas[reabierto] = FALSE()))
+		formatString: 0.0"x"
+		displayFolder: 3 Reasignaciones
+		lineageTag: 51319bf2-2dad-5e88-875f-ab37b55a8ffe
+
+	measure 'Brecha de SLA (pts)' = SUM(p4_resumen_factores[brecha_pts])
+		formatString: 0.0
+		displayFolder: 4 SLA
+		lineageTag: 6cf09ad7-c068-5c38-bcc9-a8fbf9c913da
+
+	measure '% SLA por valor' = SUM(p4_sla_factores[pct_sla])
+		formatString: 0.0%
+		displayFolder: 4 SLA
+		lineageTag: b1cd6537-4849-5009-a66f-0b5bb945f02f
+
+	measure 'Incidentes promedio por día' = SUM(p5_demanda_dia_hora[promedio_por_dia])
+		formatString: #,0.0
+		displayFolder: 5 Demanda
+		lineageTag: 125ed86e-32c0-594a-86c6-b5ca72e3d251
+
+	measure 'Hora pico (promedio)' = MAX(p5_demanda_dia_hora[promedio_por_dia])
+		formatString: #,0.0
+		displayFolder: 5 Demanda
+		lineageTag: 8dd3aa4c-56dd-51da-877b-2e2692d198a5
+
+	measure 'Abiertos por día' = SUM(p5_dia_semana[abiertos_prom])
+		formatString: #,0.0
+		displayFolder: 5 Demanda
+		lineageTag: 41951a0b-fc0b-5996-aeb5-e0eb8ba3c0db
+
+	measure 'Resueltos por día' = SUM(p5_dia_semana[resueltos_prom])
+		formatString: #,0.0
+		displayFolder: 5 Demanda
+		lineageTag: 9018fb45-f49d-5b4f-8e65-da865efd50a4
+
+	measure 'Neto del lunes' = CALCULATE(SUM(p5_dia_semana[neto_prom]), p5_dia_semana[dia] = "Lun")
+		formatString: +#,0.0;-#,0.0
+		displayFolder: 5 Demanda
+		lineageTag: d324e683-869b-5c33-a275-e3ac9fd6cb63
+
+	measure Backlog = SUM(p5_backlog_diario[backlog_fin_dia])
+		formatString: #,0
+		displayFolder: 5 Demanda
+		lineageTag: 18b2d30a-40fe-5bac-97e3-aeddc02774d8
+
+	measure 'Backlog crítico y alto' = SUM(p5_backlog_diario[backlog_critico_alto])
+		formatString: #,0
+		displayFolder: 5 Demanda
+		lineageTag: 29f5c24b-f136-59f8-9880-3e15d60131e3
+
+	measure 'Backlog promedio abr-may' = CALCULATE(AVERAGE(p5_backlog_diario[backlog_fin_dia]), p5_backlog_diario[fecha] >= DATE(2016, 4, 1))
+		formatString: #,0
+		displayFolder: 5 Demanda
+		lineageTag: 758f5135-878a-5473-8628-623cd1bc4771
+
+	column Columna
+		dataType: string
+		isHidden
+		lineageTag: c118ffd2-429d-5ebe-b163-b3499631ec63
+		summarizeBy: none
+		sourceColumn: Columna
+
+	partition _Medidas = m
+		mode: import
+		source = #table(type table [Columna = text], {})
+
+	annotation PBI_ResultType = Table

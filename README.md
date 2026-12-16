@@ -4,7 +4,7 @@ Análisis de punta a punta del registro de eventos de una mesa de ayuda (Service
 
 **Stack:** Docker · PostgreSQL 16 · SQL · Python (pandas, pm4py) · Power BI (PBIP)
 
-> 🚧 En construcción: fases 1–3 terminadas.
+> 🚧 En construcción: fases 1–7 terminadas.
 
 ## Preguntas de negocio
 
@@ -18,7 +18,22 @@ Análisis de punta a punta del registro de eventos de una mesa de ayuda (Service
 
 Detalle de KPIs e hipótesis: [`docs/01_negocio.md`](docs/01_negocio.md).
 
-## Primeros hallazgos (perfilado)
+## Hallazgos principales
+
+- **Reasignar cuesta caro:** la primera reasignación lleva la mediana de resolución de 0.7 h a 42 h. Los incidentes reasignados son el 46 % del volumen y el 73 % de las horas.
+- **Un grupo concentra la demora:** Group 9 atiende el 2 % de los incidentes y se lleva el 16 % del tiempo de atención. El 20 % de los grupos concentra el 73 %.
+- **Las esperas externas suman el 39 % del tiempo;** solo la espera de información del usuario pesa casi lo mismo que el trabajo activo.
+- **Los lunes de 8 a 11 h son el pico** y dejan un backlog estable de unos 1,400 incidentes.
+
+Detalle y prueba de hipótesis: [`docs/06_analisis.md`](docs/06_analisis.md).
+
+## Dashboard
+
+Power BI (PBIP) con 5 páginas, una por pregunta, generado por script desde los CSV de resultados. Detalle: [`docs/07_dashboard.md`](docs/07_dashboard.md).
+
+![Resumen](dashboard/capturas/01_resumen.jpg)
+
+## Perfilado inicial
 
 - El 98 % de los incidentes se abrió entre marzo y mayo de 2016.
 - Mediana de resolución: 0.92 días; p90: 15.9 días.
@@ -29,7 +44,7 @@ Detalle y decisiones de calidad: [`docs/02_datos.md`](docs/02_datos.md).
 
 ## Fases
 
-1. ✅ Negocio · 2. ✅ Datos y perfilado · 3. ✅ Preparación · 4. Calidad · 5. Modelo dimensional · 6. Análisis SQL · 7. Dashboard · 8. Insights · 9. Publicación
+1. ✅ Negocio · 2. ✅ Datos y perfilado · 3. ✅ Preparación · 4. ✅ Calidad · 5. ✅ Modelo dimensional · 6. ✅ Análisis SQL · 7. ✅ Dashboard · 8. Insights · 9. Publicación
 
 ## Cómo reproducir
 
@@ -37,6 +52,10 @@ Detalle y decisiones de calidad: [`docs/02_datos.md`](docs/02_datos.md).
 2. `python -m venv .venv` y `.venv/Scripts/pip install -r requirements.txt`
 3. `.venv/Scripts/python src/perfilado.py`
 4. `Copy-Item .env.example .env` y `docker compose up -d --wait` (carga y limpieza en PostgreSQL, puerto 5433). Detalle y validación: [`docs/03_preparacion_datos.md`](docs/03_preparacion_datos.md).
+5. Pruebas de calidad (32 chequeos): `Get-Content tests\pruebas_calidad.sql -Raw | docker compose exec -T db psql -U mesa -d mesa_ayuda`. Detalle: [`docs/04_calidad.md`](docs/04_calidad.md).
+6. Modelo dimensional (esquema `dw`): `Get-Content sql\dw\01_modelo.sql -Raw | docker compose exec -T db psql -U mesa -d mesa_ayuda -q` y pruebas con `tests\pruebas_modelo.sql`. Detalle: [`docs/05_modelo.md`](docs/05_modelo.md).
+7. Análisis (vistas `analisis` y CSV en `resultados/`): `.venv/Scripts/python -I src/exportar_analisis.py` y pruebas con `tests\pruebas_analisis.sql`. Detalle: [`docs/06_analisis.md`](docs/06_analisis.md).
+8. Dashboard: `.venv/Scripts/python -I src/generar_pbip.py` y abrir `dashboard/mesa_ayuda.pbip` (pasos en [`docs/07_dashboard.md`](docs/07_dashboard.md)).
 
 ## Datos
 

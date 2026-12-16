@@ -1,0 +1,83 @@
+table p3_reasignaciones
+	lineageTag: f1a4bb36-5738-5933-a87a-b8453ec227fc
+
+	column orden
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f295800b-ab1c-5956-b8b9-9787fe246ea8
+		summarizeBy: none
+		sourceColumn: orden
+
+	column reasignaciones
+		dataType: string
+		lineageTag: 415043fa-7629-593a-981c-87db78a9f46a
+		summarizeBy: none
+		sourceColumn: reasignaciones
+		sortByColumn: orden
+
+	column incidentes
+		dataType: int64
+		formatString: #,0
+		lineageTag: b5b8ded7-6d80-5313-8665-a464c68872e5
+		summarizeBy: sum
+		sourceColumn: incidentes
+
+	column pct_incidentes
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 0eb88c75-7de4-514d-bb22-dfc1bdb7f54a
+		summarizeBy: none
+		sourceColumn: pct_incidentes
+
+	column mttr_mediana_h
+		dataType: double
+		formatString: #,0.0
+		lineageTag: fbde4898-b64f-50e5-93de-0b00f30e4d54
+		summarizeBy: sum
+		sourceColumn: mttr_mediana_h
+
+	column mttr_p90_h
+		dataType: double
+		formatString: #,0.0
+		lineageTag: b0ce3157-3055-508b-941f-9a817f7a1b1f
+		summarizeBy: sum
+		sourceColumn: mttr_p90_h
+
+	column horas_extra_mediana
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 2f78d095-a6d8-5e43-a168-cb46bcc05390
+		summarizeBy: sum
+		sourceColumn: horas_extra_mediana
+
+	column horas_resolucion_total
+		dataType: double
+		formatString: #,0.0
+		lineageTag: c5862b32-5a31-59b8-9d3c-e94725ab34f2
+		summarizeBy: sum
+		sourceColumn: horas_resolucion_total
+
+	column pct_horas_resolucion
+		dataType: double
+		formatString: 0.0%
+		lineageTag: b6e13742-4bfc-5969-91a4-f698e7929d50
+		summarizeBy: none
+		sourceColumn: pct_horas_resolucion
+
+	column pct_sla
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 11618522-65fd-52a7-95ec-9bcf52b80243
+		summarizeBy: none
+		sourceColumn: pct_sla
+
+	partition p3_reasignaciones = m
+		mode: import
+		source =
+				let
+				    Origen = CargarCsv("p3_reasignaciones.csv", {{"orden", Int64.Type}, {"reasignaciones", type text}, {"incidentes", Int64.Type}, {"pct_incidentes", type number}, {"mttr_mediana_h", type number}, {"mttr_p90_h", type number}, {"horas_extra_mediana", type number}, {"horas_resolucion_total", type number}, {"pct_horas_resolucion", type number}, {"pct_sla", type number}}, {})
+				in
+				    Origen
+
+	annotation PBI_ResultType = Table

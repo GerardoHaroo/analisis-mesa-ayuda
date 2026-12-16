@@ -1,0 +1,48 @@
+table p5_demanda_dia_hora
+	lineageTag: 578fb4ac-e176-5bd5-a208-ea0ce570fa3c
+
+	column dia_semana
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: cbac960c-86bc-562b-821f-8e00e8d1d3cd
+		summarizeBy: none
+		sourceColumn: dia_semana
+
+	column dia
+		dataType: string
+		lineageTag: 99e21c11-542a-5e1a-a24c-f2a8fb42d911
+		summarizeBy: none
+		sourceColumn: dia
+		sortByColumn: dia_semana
+
+	column hora
+		dataType: int64
+		formatString: 0
+		lineageTag: 0710131e-c7b8-5b0c-a5fc-d0b1005ab5f3
+		summarizeBy: none
+		sourceColumn: hora
+
+	column incidentes
+		dataType: int64
+		formatString: #,0
+		lineageTag: 1d673a2a-5691-5c8d-b3f0-d6a7a469f175
+		summarizeBy: sum
+		sourceColumn: incidentes
+
+	column promedio_por_dia
+		dataType: double
+		formatString: #,0.0
+		lineageTag: bf36fb1b-2ff6-5096-986b-b236f456fbc5
+		summarizeBy: sum
+		sourceColumn: promedio_por_dia
+
+	partition p5_demanda_dia_hora = m
+		mode: import
+		source =
+				let
+				    Origen = CargarCsv("p5_demanda_dia_hora.csv", {{"dia_semana", Int64.Type}, {"dia", type text}, {"hora", Int64.Type}, {"incidentes", Int64.Type}, {"promedio_por_dia", type number}}, {})
+				in
+				    Origen
+
+	annotation PBI_ResultType = Table

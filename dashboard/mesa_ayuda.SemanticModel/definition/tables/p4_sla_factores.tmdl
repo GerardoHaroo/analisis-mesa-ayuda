@@ -1,0 +1,58 @@
+table p4_sla_factores
+	lineageTag: d2e41d71-009d-5d52-9bd3-80b67ceb8f6e
+
+	column factor
+		dataType: string
+		lineageTag: e28c6afe-3acd-52e9-92e3-cf91e730c137
+		summarizeBy: none
+		sourceColumn: factor
+
+	column valor
+		dataType: string
+		lineageTag: c76fa106-8737-5088-8775-cb25d558adf3
+		summarizeBy: none
+		sourceColumn: valor
+
+	column incidentes
+		dataType: int64
+		formatString: #,0
+		lineageTag: 868b52e5-16ec-5912-8123-6395d3d07088
+		summarizeBy: sum
+		sourceColumn: incidentes
+
+	column pct_sla
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 95b40a3d-c99d-5405-a00c-6d88304eba85
+		summarizeBy: none
+		sourceColumn: pct_sla
+
+	column mttr_mediana_h
+		dataType: double
+		formatString: #,0.0
+		lineageTag: de5b2cf4-b275-51d3-9e4b-13a27c4a3493
+		summarizeBy: sum
+		sourceColumn: mttr_mediana_h
+
+	column muestra_suficiente
+		dataType: boolean
+		lineageTag: 0fa1f681-df1e-53fa-b772-fff05bef3cfb
+		summarizeBy: none
+		sourceColumn: muestra_suficiente
+
+	column etiqueta
+		dataType: string
+		lineageTag: dc5febbd-b2a2-5b3c-8fd0-f58fa1619df9
+		summarizeBy: none
+		sourceColumn: etiqueta
+
+	partition p4_sla_factores = m
+		mode: import
+		source =
+				let
+				    Origen = CargarCsv("p4_sla_factores.csv", {{"factor", type text}, {"valor", type text}, {"incidentes", Int64.Type}, {"pct_sla", type number}, {"mttr_mediana_h", type number}, {"muestra_suficiente", type logical}}, {"muestra_suficiente"}),
+				    Extra1 = Table.AddColumn(Origen, "etiqueta", each [factor] & ": " & [valor], type text)
+				in
+				    Extra1
+
+	annotation PBI_ResultType = Table

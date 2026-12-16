@@ -1,0 +1,129 @@
+table p2_grupos
+	lineageTag: 2ce7fc07-6d94-5398-83a6-58bfc4249bc6
+
+	column ranking
+		dataType: int64
+		formatString: 0
+		lineageTag: f7c4ba6f-e7d9-5ac0-9846-2e9ffac098d1
+		summarizeBy: none
+		sourceColumn: ranking
+
+	column grupo
+		dataType: string
+		lineageTag: f1da38ca-c45c-5d53-88a3-012ddd5f979c
+		summarizeBy: none
+		sourceColumn: grupo
+
+	column sin_asignar
+		dataType: boolean
+		lineageTag: c0014af7-9f5c-5efe-8fb9-30171f8264de
+		summarizeBy: none
+		sourceColumn: sin_asignar
+
+	column incidentes_atendidos
+		dataType: int64
+		formatString: #,0
+		lineageTag: 36e74ba8-3dd5-5866-97c1-dd2580f075c9
+		summarizeBy: sum
+		sourceColumn: incidentes_atendidos
+
+	column tramos
+		dataType: int64
+		formatString: #,0
+		lineageTag: bc2b0e66-2391-5ac1-8ce0-6ecec6af7fbe
+		summarizeBy: sum
+		sourceColumn: tramos
+
+	column horas_trabajo
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 4ff1b3a1-e1df-5c2c-b6b9-398479d32633
+		summarizeBy: sum
+		sourceColumn: horas_trabajo
+
+	column horas_espera
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 1a7c41ed-e7c1-58ef-a9b2-0eb26c831762
+		summarizeBy: sum
+		sourceColumn: horas_espera
+
+	column horas_total
+		dataType: double
+		formatString: #,0.0
+		lineageTag: c93f4696-aef2-50aa-a89e-b8236b758411
+		summarizeBy: sum
+		sourceColumn: horas_total
+
+	column pct_espera
+		dataType: double
+		formatString: 0.0%
+		lineageTag: a5bb110a-5e9b-5734-9010-e7b99cc7ea3e
+		summarizeBy: none
+		sourceColumn: pct_espera
+
+	column mediana_h_por_incidente
+		dataType: double
+		formatString: #,0.0
+		lineageTag: cd66a7e2-ceb7-5ac4-b406-e1234a68af6b
+		summarizeBy: sum
+		sourceColumn: mediana_h_por_incidente
+
+	column pct_tiempo
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 3f1da41d-661a-54e7-8c93-36edf621191b
+		summarizeBy: none
+		sourceColumn: pct_tiempo
+
+	column pct_tiempo_acum
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 17cf51d3-6923-52dd-b9e7-fa9e5e6a4b8c
+		summarizeBy: none
+		sourceColumn: pct_tiempo_acum
+
+	column pct_grupos_acum
+		dataType: double
+		formatString: 0.0%
+		lineageTag: eb2996f3-85ad-5028-a254-5454685bdd85
+		summarizeBy: none
+		sourceColumn: pct_grupos_acum
+
+	column incidentes_finales
+		dataType: int64
+		formatString: #,0
+		lineageTag: dcf37fd6-df1b-5990-b499-73385c2118aa
+		summarizeBy: sum
+		sourceColumn: incidentes_finales
+
+	column mttr_mediana_h
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 48b58af4-6531-574a-bdd2-038d0bc795de
+		summarizeBy: sum
+		sourceColumn: mttr_mediana_h
+
+	column pct_sla
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 13949550-7901-58de-b82a-ae15f72dc5d9
+		summarizeBy: none
+		sourceColumn: pct_sla
+
+	column top10
+		dataType: boolean
+		lineageTag: 80f991fb-9b49-5f72-aca9-9942a928b81f
+		summarizeBy: none
+		sourceColumn: top10
+
+	partition p2_grupos = m
+		mode: import
+		source =
+				let
+				    Origen = CargarCsv("p2_grupos.csv", {{"ranking", Int64.Type}, {"grupo", type text}, {"sin_asignar", type logical}, {"incidentes_atendidos", Int64.Type}, {"tramos", Int64.Type}, {"horas_trabajo", type number}, {"horas_espera", type number}, {"horas_total", type number}, {"pct_espera", type number}, {"mediana_h_por_incidente", type number}, {"pct_tiempo", type number}, {"pct_tiempo_acum", type number}, {"pct_grupos_acum", type number}, {"incidentes_finales", Int64.Type}, {"mttr_mediana_h", type number}, {"pct_sla", type number}}, {"sin_asignar"}),
+				    Extra1 = Table.AddColumn(Origen, "top10", each [ranking] <= 10, type logical)
+				in
+				    Extra1
+
+	annotation PBI_ResultType = Table

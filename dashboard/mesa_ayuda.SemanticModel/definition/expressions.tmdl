@@ -1,0 +1,22 @@
+/// Carpeta con los CSV de resultados/ (ruta absoluta, terminada en \)
+expression RutaResultados = "C:\ruta\a\analisis-mesa-ayuda\resultados\" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: 91074841-0540-5850-a2b5-7f11cec05c4d
+
+	annotation PBI_ResultType = Text
+
+/// Lee un CSV de resultados/: tipos con cultura en-US, t/f a lógico, vacíos a null y columnas pct_* a fracción
+expression CargarCsv =
+		(archivo as text, tipos as list, logicas as list) as table =>
+		let
+		    Origen = Csv.Document(File.Contents(RutaResultados & archivo), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+		    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+		    Vacios = Table.ReplaceValue(Encabezados, "", null, Replacer.ReplaceValue, Table.ColumnNames(Encabezados)),
+		    ConLogicas = Table.TransformColumns(Vacios, List.Transform(logicas, (c) => {c, each if _ = null then null else _ = "t", type logical})),
+		    Tipadas = Table.TransformColumnTypes(ConLogicas, List.Select(tipos, each not List.Contains(logicas, _{0})), "en-US"),
+		    Porcentajes = List.Select(Table.ColumnNames(Tipadas), each Text.StartsWith(_, "pct_")),
+		    Resultado = Table.TransformColumns(Tipadas, List.Transform(Porcentajes, (c) => {c, each _ / 100, type number}))
+		in
+		    Resultado
+	lineageTag: bfa5fe8c-bbb4-5733-ba58-396ed17d1b06
+
+	annotation PBI_ResultType = Function

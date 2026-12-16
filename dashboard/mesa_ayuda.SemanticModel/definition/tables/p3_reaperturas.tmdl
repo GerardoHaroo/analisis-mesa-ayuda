@@ -1,0 +1,60 @@
+table p3_reaperturas
+	lineageTag: 2e2fcbb6-dc9a-5414-96b3-b8ac5bb23e96
+
+	column reabierto
+		dataType: boolean
+		lineageTag: 54ce1280-c0a9-57ad-8066-f74e4815dbc3
+		summarizeBy: none
+		sourceColumn: reabierto
+
+	column incidentes
+		dataType: int64
+		formatString: #,0
+		lineageTag: ae2ec6ac-7801-56c5-8bb8-2e9517c586c0
+		summarizeBy: sum
+		sourceColumn: incidentes
+
+	column pct_incidentes
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 776ac4cf-6873-5da4-a184-b18d8dc198c4
+		summarizeBy: none
+		sourceColumn: pct_incidentes
+
+	column mttr_mediana_h
+		dataType: double
+		formatString: #,0.0
+		lineageTag: e69c74b8-9ebf-5c9f-bece-9bb19d973075
+		summarizeBy: sum
+		sourceColumn: mttr_mediana_h
+
+	column mttr_p90_h
+		dataType: double
+		formatString: #,0.0
+		lineageTag: cffd161d-7b61-506b-b56a-e1eb8d1e9b0e
+		summarizeBy: sum
+		sourceColumn: mttr_p90_h
+
+	column eventos_promedio
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 4ccabf17-b677-52ab-b79f-ae7d11c2b8a5
+		summarizeBy: sum
+		sourceColumn: eventos_promedio
+
+	column pct_sla
+		dataType: double
+		formatString: 0.0%
+		lineageTag: f474a991-fecd-5a95-8337-e9d8790ab0d7
+		summarizeBy: none
+		sourceColumn: pct_sla
+
+	partition p3_reaperturas = m
+		mode: import
+		source =
+				let
+				    Origen = CargarCsv("p3_reaperturas.csv", {{"reabierto", type logical}, {"incidentes", Int64.Type}, {"pct_incidentes", type number}, {"mttr_mediana_h", type number}, {"mttr_p90_h", type number}, {"eventos_promedio", type number}, {"pct_sla", type number}}, {"reabierto"})
+				in
+				    Origen
+
+	annotation PBI_ResultType = Table

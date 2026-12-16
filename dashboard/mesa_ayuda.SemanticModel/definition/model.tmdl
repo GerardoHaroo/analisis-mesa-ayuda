@@ -1,0 +1,24 @@
+model Model
+	culture: es-MX
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-MX
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["_Medidas", "p1_resumen_tiempos", "p1_tiempo_por_estado", "p2_grupos", "p3_reaperturas", "p3_reasignaciones", "p4_resumen_factores", "p4_sla_factores", "p5_backlog_diario", "p5_demanda_dia_hora", "p5_dia_semana", "RutaResultados", "CargarCsv"]
+
+ref table _Medidas
+ref table p1_resumen_tiempos
+ref table p1_tiempo_por_estado
+ref table p2_grupos
+ref table p3_reaperturas
+ref table p3_reasignaciones
+ref table p4_resumen_factores
+ref table p4_sla_factores
+ref table p5_backlog_diario
+ref table p5_demanda_dia_hora
+ref table p5_dia_semana
+

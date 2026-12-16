@@ -1,0 +1,46 @@
+table p4_resumen_factores
+	lineageTag: 230a8fbf-fc2d-5a95-a499-788e7c9f14ec
+
+	column factor
+		dataType: string
+		lineageTag: 22a926d9-4d23-52a4-8561-befff79e0624
+		summarizeBy: none
+		sourceColumn: factor
+
+	column valores_con_muestra
+		dataType: int64
+		formatString: #,0
+		lineageTag: 9be6ea06-cc61-5302-8f92-e5327c54710d
+		summarizeBy: sum
+		sourceColumn: valores_con_muestra
+
+	column pct_sla_min
+		dataType: double
+		formatString: 0.0%
+		lineageTag: dff7afcb-25cb-5400-b19e-801eb7b27d87
+		summarizeBy: none
+		sourceColumn: pct_sla_min
+
+	column pct_sla_max
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 9fc0fb8c-af92-5553-a346-06364061a115
+		summarizeBy: none
+		sourceColumn: pct_sla_max
+
+	column brecha_pts
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 6678f775-b76a-5d86-a506-77aaf23a3289
+		summarizeBy: sum
+		sourceColumn: brecha_pts
+
+	partition p4_resumen_factores = m
+		mode: import
+		source =
+				let
+				    Origen = CargarCsv("p4_resumen_factores.csv", {{"factor", type text}, {"valores_con_muestra", Int64.Type}, {"pct_sla_min", type number}, {"pct_sla_max", type number}, {"brecha_pts", type number}}, {})
+				in
+				    Origen
+
+	annotation PBI_ResultType = Table

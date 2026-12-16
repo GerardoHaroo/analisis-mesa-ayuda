@@ -1,0 +1,120 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "p4_notas",
+  "position": {
+    "x": 646,
+    "y": 392,
+    "z": 4000,
+    "height": 314,
+    "width": 610,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Qué muestra esta página",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "12pt",
+                      "color": "#1D3557"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• La prioridad es el factor que más separa el SLA (84 pts), pero Critical y High son solo 678 incidentes.",
+                    "textStyle": {
+                      "fontSize": "10.5pt",
+                      "color": "#4A5568"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• En volumen pesan más el grupo y la reasignación: el 46 % se reasigna y su SLA cae de 78 % a 46 %.",
+                    "textStyle": {
+                      "fontSize": "10.5pt",
+                      "color": "#4A5568"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• Cambiar la prioridad a mitad de camino hunde el SLA a 15 %.",
+                    "textStyle": {
+                      "fontSize": "10.5pt",
+                      "color": "#4A5568"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• Consultar la base de conocimiento marca casos difíciles (27 % de SLA), no los causa.",
+                    "textStyle": {
+                      "fontSize": "10.5pt",
+                      "color": "#4A5568"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• El canal no importa: el 99 % entra por teléfono.",
+                    "textStyle": {
+                      "fontSize": "10.5pt",
+                      "color": "#4A5568"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "actionButtonSection": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

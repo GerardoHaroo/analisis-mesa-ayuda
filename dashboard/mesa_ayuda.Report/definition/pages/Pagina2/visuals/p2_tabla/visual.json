@@ -1,0 +1,271 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "p2_tabla",
+  "position": {
+    "x": 506,
+    "y": 430,
+    "z": 7000,
+    "height": 276,
+    "width": 750,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "p2_grupos"
+                    }
+                  },
+                  "Property": "grupo"
+                }
+              },
+              "queryRef": "p2_grupos.grupo",
+              "nativeQueryRef": "grupo",
+              "active": true,
+              "displayName": "Grupo"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "p2_grupos"
+                    }
+                  },
+                  "Property": "incidentes_atendidos"
+                }
+              },
+              "queryRef": "p2_grupos.incidentes_atendidos",
+              "nativeQueryRef": "incidentes_atendidos",
+              "active": true,
+              "displayName": "Atendidos"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "p2_grupos"
+                    }
+                  },
+                  "Property": "horas_total"
+                }
+              },
+              "queryRef": "p2_grupos.horas_total",
+              "nativeQueryRef": "horas_total",
+              "active": true,
+              "displayName": "Horas"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "p2_grupos"
+                    }
+                  },
+                  "Property": "pct_espera"
+                }
+              },
+              "queryRef": "p2_grupos.pct_espera",
+              "nativeQueryRef": "pct_espera",
+              "active": true,
+              "displayName": "% espera"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "p2_grupos"
+                    }
+                  },
+                  "Property": "mediana_h_por_incidente"
+                }
+              },
+              "queryRef": "p2_grupos.mediana_h_por_incidente",
+              "nativeQueryRef": "mediana_h_por_incidente",
+              "active": true,
+              "displayName": "Mediana h/incidente"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "p2_grupos"
+                    }
+                  },
+                  "Property": "incidentes_finales"
+                }
+              },
+              "queryRef": "p2_grupos.incidentes_finales",
+              "nativeQueryRef": "incidentes_finales",
+              "active": true,
+              "displayName": "Cerrados"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "p2_grupos"
+                    }
+                  },
+                  "Property": "pct_sla"
+                }
+              },
+              "queryRef": "p2_grupos.pct_sla",
+              "nativeQueryRef": "pct_sla",
+              "active": true,
+              "displayName": "% SLA cerrados"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "p2_grupos"
+                  }
+                },
+                "Property": "horas_total"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "visualContainerObjects": {
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "actionButtonSection": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Detalle de los 10 grupos con más horas'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "f_top10t",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "p2_grupos"
+              }
+            },
+            "Property": "top10"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "t",
+              "Entity": "p2_grupos",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "t"
+                          }
+                        },
+                        "Property": "top10"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

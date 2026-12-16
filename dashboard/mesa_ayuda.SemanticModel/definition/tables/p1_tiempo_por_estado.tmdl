@@ -1,0 +1,75 @@
+table p1_tiempo_por_estado
+	lineageTag: dc014b62-b15c-5d09-add2-f4e85d514d74
+
+	column orden
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0c809a29-f67d-5d0f-a939-3d8160f26fe9
+		summarizeBy: none
+		sourceColumn: orden
+
+	column estado
+		dataType: string
+		lineageTag: 11d12db8-4920-5cc1-bf41-8aeb16767585
+		summarizeBy: none
+		sourceColumn: estado
+		sortByColumn: orden
+
+	column tipo
+		dataType: string
+		lineageTag: 4abf4322-c317-539f-bbca-60d7f78df449
+		summarizeBy: none
+		sourceColumn: tipo
+
+	column tramos
+		dataType: int64
+		formatString: #,0
+		lineageTag: 9b208ccf-9589-51d0-aa98-d91d5739be07
+		summarizeBy: sum
+		sourceColumn: tramos
+
+	column incidentes
+		dataType: int64
+		formatString: #,0
+		lineageTag: fa1a9910-85cd-5910-94bf-90eb50c70365
+		summarizeBy: sum
+		sourceColumn: incidentes
+
+	column horas_total
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 44f36a9e-e022-5710-a135-779b36e34976
+		summarizeBy: sum
+		sourceColumn: horas_total
+
+	column pct_tiempo
+		dataType: double
+		formatString: 0.0%
+		lineageTag: ccace458-1b16-5e76-977a-7aa58242a8a4
+		summarizeBy: none
+		sourceColumn: pct_tiempo
+
+	column mediana_h
+		dataType: double
+		formatString: #,0.0
+		lineageTag: b0247624-52f1-5309-b721-40fc0e88cc2c
+		summarizeBy: sum
+		sourceColumn: mediana_h
+
+	column p90_h
+		dataType: double
+		formatString: #,0.0
+		lineageTag: deb89d72-260b-5e5d-a931-c71ab1553fd8
+		summarizeBy: sum
+		sourceColumn: p90_h
+
+	partition p1_tiempo_por_estado = m
+		mode: import
+		source =
+				let
+				    Origen = CargarCsv("p1_tiempo_por_estado.csv", {{"orden", Int64.Type}, {"estado", type text}, {"tipo", type text}, {"tramos", Int64.Type}, {"incidentes", Int64.Type}, {"horas_total", type number}, {"pct_tiempo", type number}, {"mediana_h", type number}, {"p90_h", type number}}, {})
+				in
+				    Origen
+
+	annotation PBI_ResultType = Table

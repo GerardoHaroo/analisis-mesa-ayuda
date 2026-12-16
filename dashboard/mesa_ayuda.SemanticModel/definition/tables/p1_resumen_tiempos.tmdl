@@ -1,0 +1,81 @@
+table p1_resumen_tiempos
+	lineageTag: f09c7eb7-1dfe-596f-bb62-204b656bfa8b
+
+	column prioridad
+		dataType: string
+		lineageTag: 2f219702-d627-50af-b492-6cf9daa34eaa
+		summarizeBy: none
+		sourceColumn: prioridad
+
+	column incidentes
+		dataType: int64
+		formatString: #,0
+		lineageTag: 8833b381-8adc-5970-a914-72b5e4ccfc44
+		summarizeBy: sum
+		sourceColumn: incidentes
+
+	column resueltos
+		dataType: int64
+		formatString: #,0
+		lineageTag: 79162755-b3d9-5bc6-9633-e198d6f19929
+		summarizeBy: sum
+		sourceColumn: resueltos
+
+	column mttr_mediana_h
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 4a8022f2-bb87-572d-ac88-3d238666a956
+		summarizeBy: sum
+		sourceColumn: mttr_mediana_h
+
+	column mttr_p90_h
+		dataType: double
+		formatString: #,0.0
+		lineageTag: f0320519-c856-52fa-9f88-e0c059735548
+		summarizeBy: sum
+		sourceColumn: mttr_p90_h
+
+	column mttr_promedio_h
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 3f517d20-7a4e-55fe-828d-a78e12ec1fce
+		summarizeBy: sum
+		sourceColumn: mttr_promedio_h
+
+	column pct_sla
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 2126dda8-5723-5c03-a500-ab958744e32f
+		summarizeBy: none
+		sourceColumn: pct_sla
+
+	column pct_reasignados
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 721a6aad-f158-56fc-be8b-1d062129e37d
+		summarizeBy: none
+		sourceColumn: pct_reasignados
+
+	column pct_reabiertos
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 13fa4fc1-3773-501f-bc62-0b21367e1935
+		summarizeBy: none
+		sourceColumn: pct_reabiertos
+
+	column pct_resueltos_sin_reasignar
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 8d5d7642-a14b-536d-8ce3-1ec26441c91d
+		summarizeBy: none
+		sourceColumn: pct_resueltos_sin_reasignar
+
+	partition p1_resumen_tiempos = m
+		mode: import
+		source =
+				let
+				    Origen = CargarCsv("p1_resumen_tiempos.csv", {{"prioridad", type text}, {"incidentes", Int64.Type}, {"resueltos", Int64.Type}, {"mttr_mediana_h", type number}, {"mttr_p90_h", type number}, {"mttr_promedio_h", type number}, {"pct_sla", type number}, {"pct_reasignados", type number}, {"pct_reabiertos", type number}, {"pct_resueltos_sin_reasignar", type number}}, {})
+				in
+				    Origen
+
+	annotation PBI_ResultType = Table
