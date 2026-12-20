@@ -3,9 +3,9 @@
   "name": "Pagina5_titulo",
   "position": {
     "x": 24,
-    "y": 8,
+    "y": 12,
     "z": 0,
-    "height": 64,
+    "height": 56,
     "width": 1232,
     "tabOrder": 0
   },
@@ -23,7 +23,7 @@
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontSize": "20pt",
-                      "color": "#1D3557"
+                      "color": "#1B2436"
                     }
                   }
                 ]
@@ -33,8 +33,8 @@
                   {
                     "value": "Periodo mar–may 2016. El backlog de inicios de marzo está subestimado porque el registro empieza el 29 feb.",
                     "textStyle": {
-                      "fontSize": "10.5pt",
-                      "color": "#4A5568"
+                      "fontSize": "10pt",
+                      "color": "#5B6577"
                     }
                   }
                 ]
@@ -72,6 +72,19 @@
         }
       ],
       "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
         {
           "properties": {
             "show": {

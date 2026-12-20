@@ -72,12 +72,20 @@ table p3_reasignaciones
 		summarizeBy: none
 		sourceColumn: pct_sla
 
+	column tramo
+		dataType: string
+		lineageTag: 689345e8-b8f7-5ec9-963c-8d93e391d849
+		summarizeBy: none
+		sourceColumn: tramo
+		sortByColumn: orden
+
 	partition p3_reasignaciones = m
 		mode: import
 		source =
 				let
-				    Origen = CargarCsv("p3_reasignaciones.csv", {{"orden", Int64.Type}, {"reasignaciones", type text}, {"incidentes", Int64.Type}, {"pct_incidentes", type number}, {"mttr_mediana_h", type number}, {"mttr_p90_h", type number}, {"horas_extra_mediana", type number}, {"horas_resolucion_total", type number}, {"pct_horas_resolucion", type number}, {"pct_sla", type number}}, {})
+				    Origen = CargarCsv("p3_reasignaciones.csv", {{"orden", Int64.Type}, {"reasignaciones", type text}, {"incidentes", Int64.Type}, {"pct_incidentes", type number}, {"mttr_mediana_h", type number}, {"mttr_p90_h", type number}, {"horas_extra_mediana", type number}, {"horas_resolucion_total", type number}, {"pct_horas_resolucion", type number}, {"pct_sla", type number}}, {}),
+				    Extra1 = Table.AddColumn(Origen, "tramo", each if [orden] = 0 then "Sin reasignar" else if [orden] = 1 then "1 reasignación" else [reasignaciones] & " reasignaciones", type text)
 				in
-				    Origen
+				    Extra1
 
 	annotation PBI_ResultType = Table

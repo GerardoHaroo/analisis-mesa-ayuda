@@ -3,11 +3,11 @@
   "name": "p5_calor",
   "position": {
     "x": 24,
-    "y": 184,
-    "z": 4000,
+    "y": 180,
+    "z": 13000,
     "height": 292,
-    "width": 1232,
-    "tabOrder": 4000
+    "width": 796,
+    "tabOrder": 13000
   },
   "visual": {
     "visualType": "pivotTable",
@@ -98,14 +98,14 @@
                           "min": {
                             "color": {
                               "Literal": {
-                                "Value": "'#F2F6FA'"
+                                "Value": "'#F5F8FE'"
                               }
                             }
                           },
                           "max": {
                             "color": {
                               "Literal": {
-                                "Value": "'#457B9D'"
+                                "Value": "'#6F95EA'"
                               }
                             }
                           },
@@ -140,7 +140,33 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "8D"
+                  "Value": "9D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "rowHeaders": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
                 }
               }
             }
@@ -221,7 +247,32 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Incidentes abiertos por día y hora'"
+                  "Value": "'INCIDENTES ABIERTOS POR DÍA Y HORA'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1B2436'"
+                    }
+                  }
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }
@@ -238,10 +289,62 @@
                 }
               }
             },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#5B6577'"
+                    }
+                  }
+                }
+              }
+            },
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Promedio por día de cada tipo'"
+                  "Value": "'PROMEDIO POR DÍA DE CADA TIPO'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
                 }
               }
             }

@@ -1,37 +1,40 @@
 {
-  "name": "Mesa de ayuda claro",
+  "name": "Mesa de ayuda · paleta unificada",
   "dataColors": [
-    "#457B9D",
-    "#E63946",
-    "#2A9D8F",
-    "#F4A261",
-    "#8D99AE"
+    "#3A6FE0",
+    "#6A4FD8",
+    "#E2555A",
+    "#8FADF0",
+    "#1F3F8F",
+    "#BDB0F1",
+    "#A8323A",
+    "#F2A7A9"
   ],
-  "foreground": "#1D3557",
-  "foregroundNeutralSecondary": "#4A5568",
-  "foregroundNeutralTertiary": "#C9D3DB",
+  "foreground": "#1B2436",
+  "foregroundNeutralSecondary": "#5B6577",
+  "foregroundNeutralTertiary": "#9AA3B2",
   "background": "#FFFFFF",
-  "backgroundLight": "#F2F6FA",
-  "backgroundNeutral": "#C9D3DB",
-  "tableAccent": "#457B9D",
-  "good": "#2A9D8F",
-  "neutral": "#F4A261",
-  "bad": "#E63946",
-  "maximum": "#457B9D",
-  "center": "#4A5568",
-  "minimum": "#F2F6FA",
+  "backgroundLight": "#F3F5F9",
+  "backgroundNeutral": "#E3E7EE",
+  "tableAccent": "#3A6FE0",
+  "good": "#3A6FE0",
+  "neutral": "#9AA3B2",
+  "bad": "#E2555A",
+  "maximum": "#6F95EA",
+  "center": "#8FADF0",
+  "minimum": "#F5F8FE",
   "textClasses": {
     "callout": {
-      "color": "#1D3557"
+      "color": "#1B2436"
     },
     "title": {
-      "color": "#1D3557"
+      "color": "#1B2436"
     },
     "header": {
-      "color": "#1D3557"
+      "color": "#1B2436"
     },
     "label": {
-      "color": "#1D3557"
+      "color": "#1B2436"
     }
   },
   "visualStyles": {
@@ -41,7 +44,7 @@
           {
             "color": {
               "solid": {
-                "color": "#F7F9FB"
+                "color": "#F3F5F9"
               }
             },
             "transparency": 0
@@ -51,7 +54,7 @@
           {
             "color": {
               "solid": {
-                "color": "#F7F9FB"
+                "color": "#F3F5F9"
               }
             },
             "transparency": 0
@@ -74,18 +77,25 @@
         ],
         "border": [
           {
-            "show": true,
-            "color": {
-              "solid": {
-                "color": "#DCE3E8"
-              }
-            },
-            "radius": 6
+            "show": false,
+            "radius": 10
           }
         ],
         "dropShadow": [
           {
-            "show": false
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#101828"
+              }
+            },
+            "transparency": 90,
+            "preset": "Custom",
+            "position": "Outer",
+            "shadowBlur": 8,
+            "shadowDistance": 2,
+            "shadowSpread": 0,
+            "angle": 90
           }
         ]
       }

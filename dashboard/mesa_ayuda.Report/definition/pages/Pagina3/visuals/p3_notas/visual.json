@@ -3,11 +3,11 @@
   "name": "p3_notas",
   "position": {
     "x": 24,
-    "y": 500,
-    "z": 7000,
-    "height": 200,
+    "y": 568,
+    "z": 20000,
+    "height": 140,
     "width": 1232,
-    "tabOrder": 7000
+    "tabOrder": 20000
   },
   "visual": {
     "visualType": "textbox",
@@ -19,56 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Qué muestra esta página",
-                    "textStyle": {
-                      "fontWeight": "bold",
-                      "fontSize": "12pt",
-                      "color": "#1D3557"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "• La primera reasignación es la más cara: lleva la mediana de 0.7 h a 42 h. Cada salto adicional suma de 40 a 60 h.",
-                    "textStyle": {
-                      "fontSize": "10.5pt",
-                      "color": "#4A5568"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "• Los incidentes reasignados son el 46 % del volumen, pero acumulan el 73 % de las horas de resolución.",
-                    "textStyle": {
-                      "fontSize": "10.5pt",
-                      "color": "#4A5568"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "• Con 5 o más reasignaciones el SLA cae al 14 %, contra 78 % de los que no se reasignan.",
-                    "textStyle": {
-                      "fontSize": "10.5pt",
-                      "color": "#4A5568"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "• Las reaperturas son pocas (275), pero multiplican la mediana por 11 y bajan el SLA al 24 %.",
-                    "textStyle": {
-                      "fontSize": "10.5pt",
-                      "color": "#4A5568"
-                    }
+                    "value": " "
                   }
                 ]
               }
@@ -98,6 +49,40 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
                 }
               }
             }

@@ -40,6 +40,76 @@
           "name": "tema_mesa_ayuda.json",
           "path": "tema_mesa_ayuda.json",
           "type": "CustomTheme"
+        },
+        {
+          "name": "icono_alerta_azul.svg",
+          "path": "icono_alerta_azul.svg",
+          "type": "Image"
+        },
+        {
+          "name": "icono_calendario_coral.svg",
+          "path": "icono_calendario_coral.svg",
+          "type": "Image"
+        },
+        {
+          "name": "icono_check_indigo.svg",
+          "path": "icono_check_indigo.svg",
+          "type": "Image"
+        },
+        {
+          "name": "icono_flechas_azul.svg",
+          "path": "icono_flechas_azul.svg",
+          "type": "Image"
+        },
+        {
+          "name": "icono_grupos_azul.svg",
+          "path": "icono_grupos_azul.svg",
+          "type": "Image"
+        },
+        {
+          "name": "icono_multiplica_coral.svg",
+          "path": "icono_multiplica_coral.svg",
+          "type": "Image"
+        },
+        {
+          "name": "icono_pareto_azul.svg",
+          "path": "icono_pareto_azul.svg",
+          "type": "Image"
+        },
+        {
+          "name": "icono_pausa_coral.svg",
+          "path": "icono_pausa_coral.svg",
+          "type": "Image"
+        },
+        {
+          "name": "icono_pico_azul.svg",
+          "path": "icono_pico_azul.svg",
+          "type": "Image"
+        },
+        {
+          "name": "icono_pila_azul.svg",
+          "path": "icono_pila_azul.svg",
+          "type": "Image"
+        },
+        {
+          "name": "icono_reabrir_azul.svg",
+          "path": "icono_reabrir_azul.svg",
+          "type": "Image"
+        },
+        {
+          "name": "icono_reloj_azul.svg",
+          "path": "icono_reloj_azul.svg",
+          "type": "Image"
+        },
+        {
+          "name": "icono_tendencia_azul.svg",
+          "path": "icono_tendencia_azul.svg",
+          "type": "Image"
+        },
+        {
+          "name": "icono_ticket_azul.svg",
+          "path": "icono_ticket_azul.svg",
+          "type": "Image"
         }
       ]
     }

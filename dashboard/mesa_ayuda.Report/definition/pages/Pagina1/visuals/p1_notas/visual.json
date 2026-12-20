@@ -3,11 +3,11 @@
   "name": "p1_notas",
   "position": {
     "x": 24,
-    "y": 500,
-    "z": 9000,
-    "height": 200,
+    "y": 568,
+    "z": 24000,
+    "height": 140,
     "width": 1232,
-    "tabOrder": 9000
+    "tabOrder": 24000
   },
   "visual": {
     "visualType": "textbox",
@@ -19,56 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Qué muestra esta página",
-                    "textStyle": {
-                      "fontWeight": "bold",
-                      "fontSize": "12pt",
-                      "color": "#1D3557"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "• La prioridad funciona al revés: los incidentes críticos tardan 16 veces más que los de prioridad baja (mediana) y casi ninguno cumple el SLA.",
-                    "textStyle": {
-                      "fontSize": "10.5pt",
-                      "color": "#4A5568"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "• Las esperas externas (Awaiting …) suman el 39 % del tiempo de atención; la espera de información del usuario (30 %) pesa casi lo mismo que el trabajo activo (34 %).",
-                    "textStyle": {
-                      "fontSize": "10.5pt",
-                      "color": "#4A5568"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "• New se lleva el 26 % del tiempo: los incidentes esperan a que alguien los tome (p90 de 75 h).",
-                    "textStyle": {
-                      "fontSize": "10.5pt",
-                      "color": "#4A5568"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "• La distribución tiene una cola muy larga (promedio 178 h contra mediana 22 h), por eso se usan mediana y p90.",
-                    "textStyle": {
-                      "fontSize": "10.5pt",
-                      "color": "#4A5568"
-                    }
+                    "value": " "
                   }
                 ]
               }
@@ -98,6 +49,40 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
                 }
               }
             }

@@ -64,12 +64,20 @@ table p1_tiempo_por_estado
 		summarizeBy: sum
 		sourceColumn: p90_h
 
+	column estado_corto
+		dataType: string
+		lineageTag: 6d8ff53a-9c85-596b-9800-14d95cd2094f
+		summarizeBy: none
+		sourceColumn: estado_corto
+		sortByColumn: orden
+
 	partition p1_tiempo_por_estado = m
 		mode: import
 		source =
 				let
-				    Origen = CargarCsv("p1_tiempo_por_estado.csv", {{"orden", Int64.Type}, {"estado", type text}, {"tipo", type text}, {"tramos", Int64.Type}, {"incidentes", Int64.Type}, {"horas_total", type number}, {"pct_tiempo", type number}, {"mediana_h", type number}, {"p90_h", type number}}, {})
+				    Origen = CargarCsv("p1_tiempo_por_estado.csv", {{"orden", Int64.Type}, {"estado", type text}, {"tipo", type text}, {"tramos", Int64.Type}, {"incidentes", Int64.Type}, {"horas_total", type number}, {"pct_tiempo", type number}, {"mediana_h", type number}, {"p90_h", type number}}, {}),
+				    Extra1 = Table.AddColumn(Origen, "estado_corto", each if Text.StartsWith([estado], "Awaiting ") then "Esp. " & Record.FieldOrDefault([User Info = "usuario", Vendor = "proveedor", Problem = "problema", Evidence = "evidencia"], Text.AfterDelimiter([estado], "Awaiting "), [estado]) else [estado], type text)
 				in
-				    Origen
+				    Extra1
 
 	annotation PBI_ResultType = Table

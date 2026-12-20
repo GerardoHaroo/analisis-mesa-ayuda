@@ -81,6 +81,16 @@ table _Medidas
 		displayFolder: 3 Reasignaciones
 		lineageTag: bd5a851f-0073-5e61-aea9-967bdd063534
 
+	measure 'Incidentes por reasignaciones' = SUM(p3_reasignaciones[incidentes])
+		formatString: #,0
+		displayFolder: 3 Reasignaciones
+		lineageTag: fca62c32-8f7c-522e-af14-519f5f259e39
+
+	measure '% de incidentes' = DIVIDE(SUM(p3_reasignaciones[incidentes]), CALCULATE(SUM(p3_reasignaciones[incidentes]), ALL(p3_reasignaciones)))
+		formatString: 0.0%
+		displayFolder: 3 Reasignaciones
+		lineageTag: 027dfec3-6540-57bd-b267-29d99edd5e10
+
 	measure 'MTTR mediana por reasignaciones (h)' = SUM(p3_reasignaciones[mttr_mediana_h])
 		formatString: #,0.0
 		displayFolder: 3 Reasignaciones

@@ -4,7 +4,7 @@ Análisis de punta a punta del registro de eventos de una mesa de ayuda (Service
 
 **Stack:** Docker · PostgreSQL 16 · SQL · Python (pandas, pm4py) · Power BI (PBIP)
 
-> 🚧 En construcción: fases 1–7 terminadas.
+> 🚧 En construcción: fases 1–8 terminadas.
 
 ## Preguntas de negocio
 
@@ -27,6 +27,16 @@ Detalle de KPIs e hipótesis: [`docs/01_negocio.md`](docs/01_negocio.md).
 
 Detalle y prueba de hipótesis: [`docs/06_analisis.md`](docs/06_analisis.md).
 
+## Recomendaciones
+
+1. **Mejorar el enrutamiento de entrada:** reglas por categoría según el grupo que realmente resuelve. Evitar el 10 % de las reasignaciones sube el SLA global unos 1.5 puntos.
+2. **Carril propio para Critical y High:** cola separada con escalamiento automático y corrección del reloj de SLA al cambiar de prioridad.
+3. **Revisar Group 9:** reducir su tiempo a la mitad libera el 8 % del tiempo de atención de la mesa.
+4. **Plazos para las esperas:** recordatorios a las 24 y 48 h y cierre a las 72 h sin respuesta del usuario.
+5. **Turnos según la demanda:** refuerzo los lunes de 8 a 12 h y meta de tomar todo lo nuevo antes de 4 h.
+
+Insights, hoja de ruta, metas a 90 días y limitaciones: [`docs/08_insights.md`](docs/08_insights.md).
+
 ## Dashboard
 
 Power BI (PBIP) con 5 páginas, una por pregunta, generado por script desde los CSV de resultados. Detalle: [`docs/07_dashboard.md`](docs/07_dashboard.md).
@@ -41,10 +51,6 @@ Power BI (PBIP) con 5 páginas, una por pregunta, generado por script desde los 
 - El 45.6 % de los incidentes se reasigna al menos una vez.
 
 Detalle y decisiones de calidad: [`docs/02_datos.md`](docs/02_datos.md).
-
-## Fases
-
-1. ✅ Negocio · 2. ✅ Datos y perfilado · 3. ✅ Preparación · 4. ✅ Calidad · 5. ✅ Modelo dimensional · 6. ✅ Análisis SQL · 7. ✅ Dashboard · 8. Insights · 9. Publicación
 
 ## Cómo reproducir
 
